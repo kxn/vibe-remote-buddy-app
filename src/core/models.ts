@@ -138,8 +138,8 @@ export function validateModel(v: unknown): RemoteModel {
   const raw = new Set<string>();
   for (const k of v.raw) {
     require(object(k) &&
-      (k.report === 1 || k.report === 3) &&
-      integer(k.usage, k.report === 1 ? 255 : 65535, 1) &&
+      integer(k.report, 255, 1) &&
+      integer(k.usage, 65535, 1) &&
       keys.has(k.key), "原始按键映射无效");
     const id = `${k.report}:${k.usage}`;
     require(!raw.has(id), "原始按键映射重复");

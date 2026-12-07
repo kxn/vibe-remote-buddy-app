@@ -83,7 +83,7 @@ describe("external model packages", () => {
     mutate((v) => (v.keys[0].default = [3, 64, 0]));
     mutate((v) => v.layout.buttons.pop());
     mutate((v) => (v.layout.buttons[0].y = 101));
-    mutate((v) => (v.raw = [{ report: 252, usage: 1, key: 1 }]));
+    mutate((v) => (v.raw = [{ report: 0, usage: 1, key: 1 }]));
   });
   it("syncs only changed operational bytes and aborts failed uploads", async () => {
     loadModels([source(xiaomi)]);

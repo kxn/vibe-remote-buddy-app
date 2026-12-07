@@ -77,6 +77,178 @@ export function reportId(attrs: ProbeAttribute[], handle: number) {
   );
   return a && bytes(a.hex)[1] === 1 ? bytes(a.hex)[0] : undefined;
 }
+interface MapField {
+  report: number;
+  offset: number;
+  size: number;
+  count: number;
+  page: number;
+  logicalMin: number;
+  usage?: number;
+  usageMin?: number;
+  usageMax?: number;
+  usages?: number[];
+}
+const itemWidth = [0, 1, 2, 4] as const;
+// Mirror the receiver's HID Report Map parser: remotes disagree on report
+// layout, so adaptation must decode the descriptor this device ships.
+export function reportFields(hex: string) {
+  const d = bytes(hex),
+    fields: MapField[] = [],
+    bits = new Map<number, number>(),
+    stack: {
+      page: number;
+      min: number;
+      max: number;
+      size: number;
+      count: number;
+      report: number;
+    }[] = [];
+  let g = { page: 0, min: 0, max: 0, size: 0, count: 0, report: 0 },
+    usages: number[] = [],
+    umin = 0,
+    umax = 0,
+    haveMin = false,
+    haveMax = false;
+  for (let i = 0; i < d.length;) {
+    const prefix = d[i++] ?? 0;
+    if (prefix === 0xfe) throw Error("不支持的长项目");
+    const n = itemWidth[prefix & 3];
+    if (i + n > d.length) throw Error("Report Map 不完整");
+    let v = 0;
+    for (let k = 0; k < n; k++) v += (d[i + k] ?? 0) * 2 ** (8 * k);
+    i += n;
+    const type = (prefix >> 2) & 3,
+      tag = prefix >> 4;
+    if (type === 1) {
+      if (tag === 0) g.page = v;
+      else if (tag === 1) g.min = v;
+      else if (tag === 2) g.max = v;
+      else if (tag === 7) g.size = v;
+      else if (tag === 8) g.report = v;
+      else if (tag === 9) g.count = v;
+      else if (tag === 10) {
+        if (stack.length === 4) throw Error("全局状态过深");
+        stack.push({ ...g });
+      } else if (tag === 11) {
+        const saved = stack.pop();
+        if (!saved) throw Error("全局状态不匹配");
+        g = saved;
+      }
+      continue;
+    }
+    if (type === 2) {
+      if (tag === 0) {
+        if (usages.length === 32) throw Error("用法过多");
+        usages.push(n === 4 ? v : ((g.page << 16) | v) >>> 0);
+      } else if (tag === 1) {
+        umin = n === 4 ? v : ((g.page << 16) | v) >>> 0;
+        haveMin = true;
+      } else if (tag === 2) {
+        umax = n === 4 ? v : ((g.page << 16) | v) >>> 0;
+        haveMax = true;
+      } else if (tag === 10) throw Error("不支持的分隔符集合");
+      continue;
+    }
+    if (tag === 8) {
+      if (!g.size || g.size > 65535 || !g.count || g.count > 65535)
+        throw Error("报告长度无效");
+      let vendor = g.page >= 0xff00;
+      if (haveMin && umin >> 16 < 0xff00) vendor = false;
+      if (usages.some((u) => u >> 16 < 0xff00)) vendor = false;
+      const base = bits.get(g.report) ?? 0,
+        end = base + g.size * g.count;
+      if (end > 65535) throw Error("报告过长");
+      if (!vendor && !(v & 1) && !(v & 4)) {
+        if (end > 512) throw Error("报告过长");
+        if (v & 0x100) throw Error("不支持缓冲字节");
+        if (
+          haveMin !== haveMax ||
+          (haveMin && (umax < umin || umax >> 16 !== umin >> 16))
+        )
+          throw Error("用法范围无效");
+        const page = haveMin ? umin >> 16 : usages[0]! >> 16;
+        if (v & 2) {
+          if (!usages.length && !haveMin) throw Error("缺少用法");
+          for (let j = 0; j < g.count; j++) {
+            const usage = usages.length
+              ? usages[Math.min(j, usages.length - 1)]!
+              : umin + Math.min(j, umax - umin);
+            fields.push({
+              report: g.report,
+              offset: base + j * g.size,
+              size: g.size,
+              count: 1,
+              page: usage >> 16,
+              logicalMin: 0,
+              usage: usage & 0xffff,
+            });
+          }
+        } else if (!haveMin) {
+          if (!usages.length || g.min > 0xffff || g.max < g.min)
+            throw Error("用法数组无效");
+          if (usages.some((u) => u >> 16 !== page)) throw Error("用法数组跨页");
+          fields.push({
+            report: g.report,
+            offset: base,
+            size: g.size,
+            count: g.count,
+            page,
+            logicalMin: g.min,
+            usages: usages.map((u) => u & 0xffff),
+          });
+        } else {
+          if (g.min > 0xffff || g.max > 0xffff) throw Error("用法范围无效");
+          fields.push({
+            report: g.report,
+            offset: base,
+            size: g.size,
+            count: g.count,
+            page,
+            logicalMin: g.min,
+            usageMin: umin & 0xffff,
+            usageMax: umax & 0xffff,
+          });
+        }
+      }
+      bits.set(g.report, end);
+    }
+    usages = [];
+    umin = umax = 0;
+    haveMin = haveMax = false;
+  }
+  if (stack.length) throw Error("Report Map 未闭合");
+  return fields;
+}
+export function decodeReport(id: number, data: Uint8Array, fields: MapField[]) {
+  const usages: number[] = [];
+  for (const f of fields) {
+    if (f.report !== id) continue;
+    for (let j = 0; j < f.count; j++) {
+      let value = 0;
+      const bit = f.offset + j * f.size;
+      for (let k = 0; k < f.size; k++)
+        value |= (((data[(bit + k) >> 3] ?? 0) >> ((bit + k) & 7)) & 1) << k;
+      let usage: number;
+      if (f.usage !== undefined) {
+        if (!value) continue;
+        usage = f.usage;
+      } else if (f.usages) {
+        const slot = value - f.logicalMin;
+        if (!value) continue;
+        if (slot < 0 || slot >= f.usages.length) return;
+        usage = f.usages[slot]!;
+      } else {
+        const slot = value - f.logicalMin;
+        if (slot < 0 || slot > f.usageMax! - f.usageMin!) return;
+        usage = f.usageMin! + slot;
+        if (f.page === 7 && usage >= 1 && usage <= 3) return;
+      }
+      usages.push(usage);
+    }
+  }
+  return usages;
+}
 export function decodeKey(
   report: ProbeReport,
   attrs: ProbeAttribute[],
@@ -101,6 +273,18 @@ export function decodeKey(
   if (id === 3 && v.length === 2) {
     const usage = v[0] | (v[1] << 8);
     return { report: id, usages: usage ? [usage] : [] };
+  }
+  if (id !== undefined) {
+    const map = attrs.find(
+      (a) => isUuid(a, 0x2a4b) && a.complete && a.hex.length > 2,
+    );
+    if (map)
+      try {
+        const usages = decodeReport(id, v, reportFields(map.hex));
+        if (usages) return { report: id, usages: [...new Set(usages)] };
+      } catch {
+        return;
+      }
   }
 }
 // HID/ICO exposes a dedicated voice edge channel alongside keyboard reports.

@@ -1,0 +1,66 @@
+{
+  "format_version": 2,
+  "kind": "keymap",
+  "id": "google.g9n9n",
+  "revision": 2,
+  "encoding": "hid-report-usage",
+  "entries": [
+    {
+      "button": "b01",
+      "report_id": 2,
+      "usage": 48
+    },
+    {
+      "button": "b02",
+      "report_id": 2,
+      "usage": 545
+    },
+    {
+      "button": "b03",
+      "report_id": 2,
+      "usage": 66
+    },
+    {
+      "button": "b04",
+      "report_id": 2,
+      "usage": 67
+    },
+    {
+      "button": "b05",
+      "report_id": 2,
+      "usage": 68
+    },
+    {
+      "button": "b06",
+      "report_id": 2,
+      "usage": 69
+    },
+    {
+      "button": "b07",
+      "report_id": 2,
+      "usage": 65
+    },
+    {
+      "button": "b08",
+      "report_id": 2,
+      "usage": 548
+    },
+    {
+      "button": "b09",
+      "report_id": 2,
+      "usage": 547
+    },
+    {
+      "button": "b10",
+      "report_id": 2,
+      "usage": 390
+    },
+    {
+      "button": "b13",
+      "report_id": 2,
+      "usage": 226
+    }
+  ],
+  "voice_button": "b02",
+  "provenance": "descriptor-usage-array"
+}

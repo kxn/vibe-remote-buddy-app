@@ -1,10 +1,10 @@
 {
   "format": 1,
   "target": "s3-q2-f4-ab2",
-  "version": "0.12.10",
-  "size": 646224,
-  "sha256": "9d193fadae92c6c82b6f98dc822f431f826146fa1825726d7fe0171b4513cafa",
+  "version": "0.12.15",
+  "size": 698752,
+  "sha256": "c79aaa3ca6c21009e7308b2d1d4bed8ed67cdcaffd73d7889a9a2bea368d1e19",
   "data_min": 1,
   "data_max": 3,
-  "notes": "接收器稳定性改进及 USB 固件更新"
+  "notes": ""
 }

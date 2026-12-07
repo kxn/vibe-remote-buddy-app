@@ -23,7 +23,7 @@ function fixture() {
 describe("board catalog", () => {
   it("resolves the captured library without conflating related keymaps", () => {
     const models = fixture();
-    expect(models.length).toBe(6);
+    expect(models.length).toBe(7);
     const unicom = models.find((m) => m.model.id === "unicom.sample-28")!,
       cmcc = models.find((m) => m.model.id === "cmcc.sample-28")!;
     expect(unicom.model.family).toBe(cmcc.model.family);
@@ -48,6 +48,16 @@ describe("board catalog", () => {
       expect(m.raw.some(k => k.key === 2)).toBe(false);
       expect(m.keys).toHaveLength(28);
     }
+  });
+  it("resolves the Chromecast remote through a consumer-page key array", () => {
+    const m = fixture().find((v) => v.model.id === "google.g9n9n")!.model;
+    expect(m.family).toBe(1);
+    expect(m.map_crc).toBe(0xfd155517);
+    expect(m.keys.find((k) => k.id === 2)?.label).toBe("语音");
+    expect(m.raw).toContainEqual({ report: 2, usage: 0x221, key: 2 });
+    expect(m.raw).toContainEqual({ report: 2, usage: 0x30, key: 1 });
+    /* Volume and play/pause stay unmapped: the descriptor lists 13 usages. */
+    expect(m.raw).toHaveLength(11);
   });
   it("compiles 1024 models with bounded indexes and validates a header-covering checksum", () => {
     const base = fixture();

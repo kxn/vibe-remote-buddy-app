@@ -26,11 +26,11 @@ const attr = (extra: Partial<ProbeAttribute>): ProbeAttribute => ({
   hex: "0101",
   ...extra,
 });
-const report = (hex: string): ProbeReport => ({
+const report = (hex: string, handle = 3): ProbeReport => ({
   sequence: 1,
   lost: 0,
   time_ms: 100,
-  handle: 3,
+  handle,
   length: hex.length / 2,
   hex,
 });
@@ -60,6 +60,39 @@ describe("remote adaptation", () => {
       decodeKey({ ...report("e900"), length: 5 }, [attr({ hex: "0301" })]),
     ).toBeUndefined();
     expect(decodeKey(report("e900"), [attr({ hex: "0302" })])).toBeUndefined();
+  });
+  it("decodes index-keyed array reports from the device descriptor", () => {
+    /* Captured map: report 1 is a keyboard array, report 2 an index into 13
+     * consumer usages whose logical range (1..15) is wider than the list. */
+    const chromecast =
+      "05010906a101850105070980098115012502750895068100c0050c0901a1018502094209430944094509410a24020a23020a210209e20977097809300a86011501250f750895028100c0";
+    const refs = [
+      attr({ handle: 31, parent: 29, hex: "0101" }),
+      attr({ handle: 35, parent: 33, hex: "0201" }),
+    ];
+    const attrs = [
+      attr({}),
+      ...refs,
+      attr({ uuid: "0x2a4b", handle: 37, hex: chromecast, length: 74 }),
+    ];
+    expect(decodeKey(report("0100", 33), attrs)).toEqual({
+      report: 2,
+      usages: [0x42],
+    });
+    expect(decodeKey(report("0800", 33), attrs)).toEqual({
+      report: 2,
+      usages: [0x221],
+    });
+    expect(decodeKey(report("0d00", 33), attrs)).toEqual({
+      report: 2,
+      usages: [0x186],
+    });
+    expect(decodeKey(report("0000", 33), attrs)).toEqual({
+      report: 2,
+      usages: [],
+    });
+    /* Indices past the 13 listed usages carry no key. */
+    expect(decodeKey(report("0e00", 33), attrs)).toBeUndefined();
   });
   it("exports stable fingerprints with complete report map, never RPA", () => {
     const m = makeVariant(
