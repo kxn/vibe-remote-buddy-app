@@ -1,10 +1,10 @@
 {
   "format": 1,
   "target": "s3-o8-ab1",
-  "version": "0.12.10",
-  "size": 648976,
-  "sha256": "dbc00bc42ea4768e080382215dd1fd92e9dc4fe0d20dd0268a8bf79582240c6d",
+  "version": "0.12.15",
+  "size": 701472,
+  "sha256": "ef6060fd3c5eba8e43cff464f37e59135922ddc985b855c0cb0fc5b82f93c925",
   "data_min": 1,
   "data_max": 3,
-  "notes": "接收器稳定性改进及 USB 固件更新"
+  "notes": ""
 }

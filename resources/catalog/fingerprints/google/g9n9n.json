@@ -1,0 +1,35 @@
+{
+  "format_version": 2,
+  "kind": "fingerprint",
+  "id": "google.g9n9n",
+  "revision": 2,
+  "scan_hints": [
+    {
+      "name": "Google TV Remote"
+    }
+  ],
+  "required": {
+    "report_map": {
+      "length": 74,
+      "crc32c": "fd155517",
+      "sha256": "1eae8ae817f1fb9f35b94350ed8a2ceea03697123cb35f22637e435b53932837",
+      "hex": "05010906a101850105070980098115012502750895068100c0050c0901a1018502094209430944094509410a24020a23020a210209e20977097809300a86011501250f750895028100c0"
+    },
+    "services": [
+      "0x1812",
+      "ab5e0001-5a21-4f05-bc7d-af01f617b664"
+    ],
+    "reports": [
+      {
+        "id": 1,
+        "type": 1
+      },
+      {
+        "id": 2,
+        "type": 1
+      }
+    ]
+  },
+  "model": "google.g9n9n",
+  "confidence": "captured-map"
+}

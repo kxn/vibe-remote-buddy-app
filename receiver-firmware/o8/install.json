@@ -1,13 +1,13 @@
 {
   "format": 2,
   "target": "s3-o8-ab1",
-  "version": "0.12.10",
+  "version": "0.12.15",
   "files": [
     {
       "offset": 0,
       "name": "bootloader.bin",
       "size": 13696,
-      "sha256": "7e7a4ac4d251ce4ce9cf44f6a6659a3a7d6d6675db4f202a045e7e1fbe585494"
+      "sha256": "48f4edcec7af42043634db12403357f79713190aec1c0a28a4efbe4ecd4d9241"
     },
     {
       "offset": 32768,
@@ -24,8 +24,8 @@
     {
       "offset": 131072,
       "name": "receiver.bin",
-      "size": 648976,
-      "sha256": "dbc00bc42ea4768e080382215dd1fd92e9dc4fe0d20dd0268a8bf79582240c6d"
+      "size": 701472,
+      "sha256": "ef6060fd3c5eba8e43cff464f37e59135922ddc985b855c0cb0fc5b82f93c925"
     },
     {
       "offset": 4325376,
@@ -36,8 +36,8 @@
     {
       "offset": 4587520,
       "name": "catalog.bin",
-      "size": 3871,
-      "sha256": "aa24aeb41d78fa91514f7aec896e7f3e210372cf3f6c23a06fb1efffd226d517"
+      "size": 4377,
+      "sha256": "2bd2f0c6e3f04cd59f9f0445b8a5e455a5e5f4c266d75de124abc2137668aac7"
     }
   ]
 }

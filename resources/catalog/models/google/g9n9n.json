@@ -1,0 +1,68 @@
+{
+  "format_version": 2,
+  "kind": "model",
+  "id": "google.g9n9n",
+  "revision": 3,
+  "title": "Google TV 遥控器 G9N9N",
+  "buttons": [
+    {
+      "id": "b01",
+      "semantic": "power"
+    },
+    {
+      "id": "b02",
+      "semantic": "voice"
+    },
+    {
+      "id": "b03",
+      "semantic": "up"
+    },
+    {
+      "id": "b04",
+      "semantic": "down"
+    },
+    {
+      "id": "b05",
+      "semantic": "left"
+    },
+    {
+      "id": "b06",
+      "semantic": "right"
+    },
+    {
+      "id": "b07",
+      "semantic": "ok"
+    },
+    {
+      "id": "b08",
+      "semantic": "back"
+    },
+    {
+      "id": "b09",
+      "semantic": "home"
+    },
+    {
+      "id": "b10",
+      "semantic": "tv"
+    },
+    {
+      "id": "b11",
+      "semantic": "volume_up"
+    },
+    {
+      "id": "b12",
+      "semantic": "volume_down"
+    },
+    {
+      "id": "b13",
+      "semantic": "mute"
+    }
+  ],
+  "protocol": "atvv.rc003",
+  "keymap": "google.g9n9n",
+  "layout": "google.g9n9n",
+  "defaults": "google.g9n9n",
+  "onboarding": {
+    "keyConfirmation": "skip"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "format_version": 2,
+  "kind": "layout",
+  "id": "google.g9n9n",
+  "revision": 3,
+  "geometry": {
+    "width": 176,
+    "height": 600,
+    "buttons": [
+      {
+        "button": "b01",
+        "x": 26.14,
+        "y": 83.17,
+        "width": 18.18,
+        "height": 5.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b02",
+        "x": 69.32,
+        "y": 42.0,
+        "width": 28.41,
+        "height": 8.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#ffffff",
+        "border": "transparent"
+      },
+      {
+        "button": "b03",
+        "x": 50.0,
+        "y": 17.5,
+        "width": 18.18,
+        "height": 6.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b04",
+        "x": 50.0,
+        "y": 32.5,
+        "width": 18.18,
+        "height": 6.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b05",
+        "x": 22.73,
+        "y": 25.0,
+        "width": 22.73,
+        "height": 5.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b06",
+        "x": 77.27,
+        "y": 25.0,
+        "width": 22.73,
+        "height": 5.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b07",
+        "x": 50.0,
+        "y": 25.0,
+        "width": 30.68,
+        "height": 9.0,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b08",
+        "x": 30.68,
+        "y": 42.0,
+        "width": 26.14,
+        "height": 7.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b09",
+        "x": 30.68,
+        "y": 54.33,
+        "width": 26.14,
+        "height": 7.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b10",
+        "x": 73.86,
+        "y": 83.17,
+        "width": 18.18,
+        "height": 5.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b11",
+        "x": 3.69,
+        "y": 30.0,
+        "width": 6.25,
+        "height": 6.0,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b12",
+        "x": 3.69,
+        "y": 38.0,
+        "width": 6.25,
+        "height": 6.0,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "button": "b13",
+        "x": 69.32,
+        "y": 54.33,
+        "width": 26.14,
+        "height": 7.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      }
+    ],
+    "thumbnailSymbols": true,
+    "angle": -12
+  }
+}

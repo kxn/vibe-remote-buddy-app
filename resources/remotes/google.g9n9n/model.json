@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "id": "google.g9n9n",
+  "title": "Google TV 遥控器 G9N9N",
+  "revision": 3,
+  "family": 1,
+  "matches": [
+    {
+      "name": "Google TV Remote"
+    },
+    {
+      "prefix": "Google TV Remote "
+    }
+  ],
+  "keys": [
+    {
+      "id": 1,
+      "label": "电源",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "label": "上",
+      "default": [
+        1,
+        0,
+        82
+      ]
+    },
+    {
+      "id": 4,
+      "label": "下",
+      "default": [
+        1,
+        0,
+        81
+      ]
+    },
+    {
+      "id": 5,
+      "label": "左",
+      "default": [
+        1,
+        0,
+        80
+      ]
+    },
+    {
+      "id": 6,
+      "label": "右",
+      "default": [
+        1,
+        0,
+        79
+      ]
+    },
+    {
+      "id": 7,
+      "label": "确认",
+      "default": [
+        1,
+        0,
+        40
+      ]
+    },
+    {
+      "id": 8,
+      "label": "返回",
+      "default": [
+        1,
+        0,
+        42
+      ]
+    },
+    {
+      "id": 9,
+      "label": "主页",
+      "default": [
+        4,
+        0,
+        65534
+      ]
+    },
+    {
+      "id": 10,
+      "label": "输入源",
+      "default": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 11,
+      "label": "音量 +",
+      "default": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 12,
+      "label": "音量 −",
+      "default": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": 13,
+      "label": "静音",
+      "default": [
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "id": 2,
+      "label": "语音",
+      "default": [
+        5,
+        0,
+        1
+      ]
+    }
+  ],
+  "raw": [],
+  "map_crc": 0,
+  "layout": {
+    "width": 176,
+    "height": 600,
+    "artwork": "artwork.svg",
+    "buttons": [
+      {
+        "key": 1,
+        "x": 26.14,
+        "y": 83.17,
+        "width": 18.18,
+        "height": 5.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 2,
+        "x": 69.32,
+        "y": 42.0,
+        "width": 28.41,
+        "height": 8.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#ffffff",
+        "border": "transparent"
+      },
+      {
+        "key": 3,
+        "x": 50.0,
+        "y": 17.5,
+        "width": 18.18,
+        "height": 6.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 4,
+        "x": 50.0,
+        "y": 32.5,
+        "width": 18.18,
+        "height": 6.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 5,
+        "x": 22.73,
+        "y": 25.0,
+        "width": 22.73,
+        "height": 5.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 6,
+        "x": 77.27,
+        "y": 25.0,
+        "width": 22.73,
+        "height": 5.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 7,
+        "x": 50.0,
+        "y": 25.0,
+        "width": 30.68,
+        "height": 9.0,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 8,
+        "x": 30.68,
+        "y": 42.0,
+        "width": 26.14,
+        "height": 7.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 9,
+        "x": 30.68,
+        "y": 54.33,
+        "width": 26.14,
+        "height": 7.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 10,
+        "x": 73.86,
+        "y": 83.17,
+        "width": 18.18,
+        "height": 5.33,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 11,
+        "x": 3.69,
+        "y": 30.0,
+        "width": 6.25,
+        "height": 6.0,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 12,
+        "x": 3.69,
+        "y": 38.0,
+        "width": 6.25,
+        "height": 6.0,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      },
+      {
+        "key": 13,
+        "x": 69.32,
+        "y": 54.33,
+        "width": 26.14,
+        "height": 7.67,
+        "radius": 50,
+        "fill": "transparent",
+        "color": "#232527",
+        "border": "transparent"
+      }
+    ],
+    "thumbnailSymbols": true,
+    "angle": -12
+  }
+}

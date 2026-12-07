@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "catalog_version": "0.2.4",
+  "catalog_version": "0.2.7",
   "minimum_catalog_api": 2,
   "resources": [
     {
@@ -76,6 +76,14 @@
       "size": 1202
     },
     {
+      "kind": "keymap",
+      "id": "google.g9n9n",
+      "revision": 2,
+      "path": "keymaps/google/g9n9n.json",
+      "sha256": "cca3a80a1e980e23ff11c25546809cd29227868c69ccea039fc8d541bdb48dfa",
+      "size": 1048
+    },
+    {
       "kind": "layout",
       "id": "remote.mubbvfjx",
       "revision": 1,
@@ -122,6 +130,14 @@
       "path": "layouts/yyykq-17-key.json",
       "sha256": "a26bebe8e1b71e19509593c5be6089e212c2bc8d7e51011c30636a59f8eea8d5",
       "size": 4062
+    },
+    {
+      "kind": "layout",
+      "id": "google.g9n9n",
+      "revision": 3,
+      "path": "layouts/google-g9n9n.json",
+      "sha256": "f6a6c1b40705b5a9a62acd3dff0c9738dda594d4ce3352e7af7326556bc3709e",
+      "size": 3355
     },
     {
       "kind": "defaults",
@@ -172,6 +188,14 @@
       "size": 1788
     },
     {
+      "kind": "defaults",
+      "id": "google.g9n9n",
+      "revision": 2,
+      "path": "defaults/google/g9n9n.json",
+      "sha256": "daf65c04175baf791d4f7776e18a9e75ec488f612aae7bd413c1efbe5b7880d9",
+      "size": 1784
+    },
+    {
       "kind": "model",
       "id": "remote.mubbvfjx",
       "revision": 3,
@@ -220,6 +244,14 @@
       "size": 1056
     },
     {
+      "kind": "model",
+      "id": "google.g9n9n",
+      "revision": 3,
+      "path": "models/google/g9n9n.json",
+      "sha256": "6cccd5f0ad3fbcd03bf5e24a2bf6907a31b7ec6d6efdc123e7d1cda76c74afe0",
+      "size": 1062
+    },
+    {
       "kind": "fingerprint",
       "id": "remote.mubbvfjx",
       "revision": 1,
@@ -266,6 +298,14 @@
       "path": "fingerprints/xiaomi/remote-2-pro-rc003.json",
       "sha256": "3be88bfe7aa93da33712f14e53c3b98b0d01465b4b06b749ba3d1e7c682fa471",
       "size": 1195
+    },
+    {
+      "kind": "fingerprint",
+      "id": "google.g9n9n",
+      "revision": 2,
+      "path": "fingerprints/google/g9n9n.json",
+      "sha256": "295d7d062aadc0844a7daced7f8ce6353f360267e7a3125bc378c8bce481e3f2",
+      "size": 775
     }
   ]
 }

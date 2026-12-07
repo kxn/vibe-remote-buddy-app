@@ -1,13 +1,13 @@
 {
   "format": 2,
   "target": "s3-q2-ab1",
-  "version": "0.12.10",
+  "version": "0.12.15",
   "files": [
     {
       "offset": 0,
       "name": "bootloader.bin",
       "size": 13696,
-      "sha256": "9a0d64a19df733ebc5038be394bd6b4d97194d12d7b0079a5494c11038513388"
+      "sha256": "667cedb86f3c00dd52f72faa1c1f2ed05fb24a9aff943ac6b1f9a18b7590aad4"
     },
     {
       "offset": 32768,
@@ -24,8 +24,8 @@
     {
       "offset": 131072,
       "name": "receiver.bin",
-      "size": 646736,
-      "sha256": "ddfe30375f5fd3507a0b6214748c0b7be27482ce0558b1456bbf8b3bd8483482"
+      "size": 699264,
+      "sha256": "14fcf80da824eb105d193c3944c6f6d90e7abc01d2e04543f55df93ae41fa4ad"
     },
     {
       "offset": 4325376,
@@ -36,8 +36,8 @@
     {
       "offset": 4587520,
       "name": "catalog.bin",
-      "size": 3871,
-      "sha256": "aa24aeb41d78fa91514f7aec896e7f3e210372cf3f6c23a06fb1efffd226d517"
+      "size": 4377,
+      "sha256": "2bd2f0c6e3f04cd59f9f0445b8a5e455a5e5f4c266d75de124abc2137668aac7"
     }
   ]
 }
