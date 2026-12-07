@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "catalog_version": "0.2.7",
+  "catalog_version": "0.2.8",
   "minimum_catalog_api": 2,
   "resources": [
     {
@@ -78,9 +78,9 @@
     {
       "kind": "keymap",
       "id": "google.g9n9n",
-      "revision": 2,
+      "revision": 3,
       "path": "keymaps/google/g9n9n.json",
-      "sha256": "cca3a80a1e980e23ff11c25546809cd29227868c69ccea039fc8d541bdb48dfa",
+      "sha256": "fe660aee5bb05fbd306576c2388b9e62d32dedfd73e34d8caaec5dcbf1f5b29b",
       "size": 1048
     },
     {
@@ -134,9 +134,9 @@
     {
       "kind": "layout",
       "id": "google.g9n9n",
-      "revision": 3,
+      "revision": 4,
       "path": "layouts/google-g9n9n.json",
-      "sha256": "f6a6c1b40705b5a9a62acd3dff0c9738dda594d4ce3352e7af7326556bc3709e",
+      "sha256": "f06d36044be70fe438a18d3c909b357f17f6832c5bd3f8e2541ef794e711939c",
       "size": 3355
     },
     {
@@ -190,9 +190,9 @@
     {
       "kind": "defaults",
       "id": "google.g9n9n",
-      "revision": 2,
+      "revision": 3,
       "path": "defaults/google/g9n9n.json",
-      "sha256": "daf65c04175baf791d4f7776e18a9e75ec488f612aae7bd413c1efbe5b7880d9",
+      "sha256": "22a56be5ba0a996283b1530940f798dd1cd399115667911c71816e177decb519",
       "size": 1784
     },
     {
@@ -246,9 +246,9 @@
     {
       "kind": "model",
       "id": "google.g9n9n",
-      "revision": 3,
+      "revision": 4,
       "path": "models/google/g9n9n.json",
-      "sha256": "6cccd5f0ad3fbcd03bf5e24a2bf6907a31b7ec6d6efdc123e7d1cda76c74afe0",
+      "sha256": "b4c717871620f3ed2a496e6a9018844e5beed62e7e09c24567c4a99acca7c34e",
       "size": 1062
     },
     {

@@ -2,7 +2,7 @@
   "format_version": 2,
   "kind": "layout",
   "id": "google.g9n9n",
-  "revision": 3,
+  "revision": 4,
   "geometry": {
     "width": 176,
     "height": 600,
@@ -107,7 +107,7 @@
         "border": "transparent"
       },
       {
-        "button": "b10",
+        "button": "b11",
         "x": 73.86,
         "y": 83.17,
         "width": 18.18,
@@ -118,7 +118,7 @@
         "border": "transparent"
       },
       {
-        "button": "b11",
+        "button": "b12",
         "x": 3.69,
         "y": 30.0,
         "width": 6.25,
@@ -129,7 +129,7 @@
         "border": "transparent"
       },
       {
-        "button": "b12",
+        "button": "b13",
         "x": 3.69,
         "y": 38.0,
         "width": 6.25,
@@ -140,7 +140,7 @@
         "border": "transparent"
       },
       {
-        "button": "b13",
+        "button": "b14",
         "x": 69.32,
         "y": 54.33,
         "width": 26.14,

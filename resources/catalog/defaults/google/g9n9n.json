@@ -2,7 +2,7 @@
   "format_version": 2,
   "kind": "defaults",
   "id": "google.g9n9n",
-  "revision": 2,
+  "revision": 3,
   "buttons": {
     "b01": {
       "label": "电源",
@@ -72,27 +72,27 @@
         "command": "task-view"
       }
     },
-    "b10": {
+    "b11": {
       "label": "输入源",
       "action": {
         "type": "none"
       }
     },
-    "b11": {
+    "b12": {
       "label": "音量 +",
       "action": {
         "type": "media",
         "command": "volume-up"
       }
     },
-    "b12": {
+    "b13": {
       "label": "音量 −",
       "action": {
         "type": "media",
         "command": "volume-down"
       }
     },
-    "b13": {
+    "b14": {
       "label": "静音",
       "action": {
         "type": "media",
