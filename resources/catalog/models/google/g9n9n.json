@@ -2,7 +2,7 @@
   "format_version": 2,
   "kind": "model",
   "id": "google.g9n9n",
-  "revision": 3,
+  "revision": 4,
   "title": "Google TV 遥控器 G9N9N",
   "buttons": [
     {
@@ -42,19 +42,19 @@
       "semantic": "home"
     },
     {
-      "id": "b10",
+      "id": "b11",
       "semantic": "tv"
     },
     {
-      "id": "b11",
+      "id": "b12",
       "semantic": "volume_up"
     },
     {
-      "id": "b12",
+      "id": "b13",
       "semantic": "volume_down"
     },
     {
-      "id": "b13",
+      "id": "b14",
       "semantic": "mute"
     }
   ],

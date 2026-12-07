@@ -56,6 +56,13 @@ describe("board catalog", () => {
     expect(m.keys.find((k) => k.id === 2)?.label).toBe("语音");
     expect(m.raw).toContainEqual({ report: 2, usage: 0x221, key: 2 });
     expect(m.raw).toContainEqual({ report: 2, usage: 0x30, key: 1 });
+    /* Wire ids follow the RBP key constants: decoder key 11 is TV, 12/13 are
+       volume, and 14 is mute. Numbering them b10..b13 shifted all four. */
+    expect(m.raw).toContainEqual({ report: 2, usage: 0x186, key: 11 });
+    expect(m.raw).toContainEqual({ report: 2, usage: 0xe2, key: 14 });
+    expect(m.keys.find((k) => k.id === 12)?.default).toEqual([2, 0, 0]);
+    expect(m.keys.find((k) => k.id === 13)?.default).toEqual([2, 0, 1]);
+    expect(m.keys.find((k) => k.id === 14)?.default).toEqual([2, 0, 2]);
     /* Volume and play/pause stay unmapped: the descriptor lists 13 usages. */
     expect(m.raw).toHaveLength(11);
   });

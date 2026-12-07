@@ -2,7 +2,7 @@
   "format_version": 2,
   "kind": "keymap",
   "id": "google.g9n9n",
-  "revision": 2,
+  "revision": 3,
   "encoding": "hid-report-usage",
   "entries": [
     {
@@ -51,12 +51,12 @@
       "usage": 547
     },
     {
-      "button": "b10",
+      "button": "b11",
       "report_id": 2,
       "usage": 390
     },
     {
-      "button": "b13",
+      "button": "b14",
       "report_id": 2,
       "usage": 226
     }
